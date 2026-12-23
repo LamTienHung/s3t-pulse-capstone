@@ -1,0 +1,268 @@
+/* Man Dan FC Crisis Tracker (from Lab 6 HW3), scoped to .streak-page and built on the shared tokens */
+.streak-page__updated {
+  margin-top: -8px;
+  color: var(--text-muted);
+}
+
+.streak-page .grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.streak-page .card {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.streak-page .card h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.streak-page .card--error {
+  border-color: var(--zone);
+}
+
+.streak-page .hint,
+.streak-page .notice {
+  color: var(--text-muted);
+  text-align: left;
+}
+
+.streak-page .notice {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  background: var(--zone-soft);
+  color: var(--text);
+}
+
+.streak-page .actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+/* Streak */
+.streak__value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.streak__number {
+  font-size: clamp(4rem, 12vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--club);
+  font-variant-numeric: tabular-nums;
+}
+
+.streak__unit {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.streak__meta {
+  color: var(--text-muted);
+}
+
+.form__title {
+  margin: 1rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.form {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.form__item {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.form__item--W {
+  background: var(--win);
+}
+
+.form__item--D {
+  background: var(--draw);
+}
+
+.form__item--L {
+  background: var(--loss);
+}
+
+/* Replay */
+.replay__status {
+  margin-top: 0;
+}
+
+.replay__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.replay__label {
+  display: block;
+  font-weight: 600;
+}
+
+.streak-page input[type='range'] {
+  width: 100%;
+  min-height: var(--touch);
+  accent-color: var(--club);
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  vertical-align: middle;
+  color: #ffffff;
+}
+
+.badge--live {
+  background: var(--win);
+}
+
+.badge--zone {
+  background: var(--zone);
+}
+
+/* Table */
+.table-card {
+  grid-column: 1 / -1;
+}
+
+.focus-summary {
+  font-size: 1.1rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  /* Containing block for the .sr-only spans inside: without it they escape the scroller
+     and make the whole page scroll sideways on phones (WCAG 1.4.10 Reflow) */
+  position: relative;
+}
+
+.streak-page table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.streak-page caption {
+  padding-bottom: 0.5rem;
+  color: var(--text-muted);
+  text-align: left;
+}
+
+.streak-page th,
+.streak-page td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.streak-page th[scope='row'],
+.streak-page thead th:nth-child(2) {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.streak-page abbr[title] {
+  text-decoration: none;
+  cursor: help;
+}
+
+.streak-page tr.is-zone {
+  background: var(--zone-soft);
+}
+
+.streak-page tr.is-focus {
+  background: var(--club-soft);
+  box-shadow: inset 4px 0 0 var(--club);
+  font-weight: 700;
+}
+
+.move--up {
+  color: var(--win-text);
+}
+
+.move--down {
+  color: var(--loss-text);
+}
+
+/* Fan stories */
+.fan-stories__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.streak-page .fan-story {
+  width: 100%;
+  border-color: var(--club-soft);
+  background: var(--club-soft);
+  color: var(--text);
+  text-align: left;
+}
+
+.fan-story-viewer {
+  width: min(32rem, 92vw);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.fan-story-viewer::backdrop {
+  background: var(--backdrop);
+}
+
+.fan-story-viewer h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.reaction {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--club-soft);
+}
+
+.reaction blockquote {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.reaction figcaption {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+}
+
+.reaction__mood {
+  font-weight: 700;
+}

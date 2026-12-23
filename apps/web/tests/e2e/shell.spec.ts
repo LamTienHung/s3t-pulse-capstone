@@ -107,3 +107,19 @@ for (const scheme of ['dark', 'light'] as const) {
     }
   });
 }
+test('error boundary: ?debug=sentry crash shows a recoverable alert, the rest of the page keeps working', async ({ page }) => {
+  await page.goto('/?debug=sentry');
+  page.removeAllListeners('pageerror'); // the thrown test error is expected here
+  await page.getByRole('button', { name: 'Send test error to Sentry' }).click();
+
+  const alert = page.getByRole('alert');
+  await expect(alert).toContainText('Something went wrong');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible(); // shell and page still rendered
+  await alert.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.getByRole('button', { name: 'Send test error to Sentry' })).toBeVisible();
+
+  // Without the flag the test button never appears
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Send test error to Sentry' })).toHaveCount(0);
+});

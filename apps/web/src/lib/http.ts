@@ -23,6 +23,7 @@ interface ApiOptions {
   token?: string; // Firebase ID token → Authorization: Bearer
   json?: unknown; // JSON body (media never goes through this helper)
   signal?: AbortSignal;
+  cache?: RequestCache; // e.g. 'no-cache' for data that is polled
 }
 
 // Reads the { error } message the api returns on 4xx/5xx, if any
@@ -49,6 +50,7 @@ export async function apiFetch<T>(path: string, schema: z.ZodType<T>, options: A
     headers,
     body: options.json === undefined ? undefined : JSON.stringify(options.json),
     signal: options.signal,
+    cache: options.cache,
   });
 
   if (!res.ok) throw new HttpError(await readError(res), res.status);

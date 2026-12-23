@@ -21,6 +21,12 @@
   --danger-soft: #ff7b72;
   --warning: #f78166;
   --backdrop: rgb(0 0 0 / 0.65);
+  /* Man Dan FC tracker */
+  --club: #ff8a99;
+  --club-soft: #3a1d24;
+  --zone-soft: #3b1e20;
+  --win-text: #3fb950;
+  --loss-text: #ff7b72;
 }
 
 [data-theme='light'] {
@@ -43,6 +49,12 @@
   --danger-soft: #cf222e;
   --warning: #bc4c00;
   --backdrop: rgb(31 35 40 / 0.5);
+  /* Man Dan FC tracker */
+  --club: #7a0019;
+  --club-soft: #fbe9ec;
+  --zone-soft: #fdeceb;
+  --win-text: #1f6f3f;
+  --loss-text: #a4161a;
 }
 
 :root {
@@ -51,4 +63,9 @@
   --touch: 44px; /* WCAG 2.2 target size used across the app */
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --nav-width: 14rem;
+  /* Result badges: white text on these fills is ≥ 6:1 in both themes */
+  --win: #1f6f3f;
+  --draw: #5c5470;
+  --loss: #a4161a;
+  --zone: #a4161a;
 }

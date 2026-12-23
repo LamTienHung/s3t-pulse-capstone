@@ -184,3 +184,20 @@
     transition: none !important;
   }
 }
+/* Error boundary fallback and the ?debug=sentry tool */
+.error-card {
+  margin: 24px 0 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.error-card h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.debug-button {
+  margin-top: 24px;
+}

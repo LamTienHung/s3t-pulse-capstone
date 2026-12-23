@@ -21,7 +21,7 @@ export function HomePage() {
           <article className="track-card">
             <h2>Track B · Man Dan FC Crisis Tracker</h2>
             <p>Losing streak, second-from-bottom table and matchday fan reactions.</p>
-            <p>Coming in the next step.</p>
+            <Link to="/streak">Open the Man Dan FC tracker</Link>
           </article>
         </li>
       </ul>

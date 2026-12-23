@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useMatches } from 'react-router';
 import { useAuthActions, useAuthState } from '../context/AuthContext';
 import { useTheme, useThemeActions } from '../context/ThemeContext';
+import { DebugTools } from './DebugTools';
 import { NavDrawer } from './NavDrawer';
 
 export interface RouteHandle {
@@ -105,6 +106,7 @@ export function Shell() {
         />
         <main id="main" ref={mainRef} tabIndex={-1} className="app-main">
           <Outlet />
+          <DebugTools />
         </main>
       </div>
 
