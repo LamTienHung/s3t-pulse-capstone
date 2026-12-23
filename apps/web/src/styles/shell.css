@@ -1,0 +1,186 @@
+/* Application shell (Lab 1): landmarks, skip link, 44 px targets and a drawer driven by a
+   container query, so the layout follows the space the app really has, not the window size. */
+.app-layout {
+  container: layout / inline-size;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-text);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.header-user {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.app-body {
+  flex: 1;
+  display: block;
+}
+
+.nav-drawer {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.nav-drawer[data-open='false'] {
+  display: none;
+}
+
+.nav-drawer ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-drawer a {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 12px;
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-drawer a:hover {
+  background: var(--surface-3);
+}
+
+.nav-drawer a[aria-current='page'] {
+  background: var(--surface-3);
+  box-shadow: inset 4px 0 0 var(--accent);
+  font-weight: 600;
+}
+
+.app-main {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.app-main:focus {
+  outline: none; /* focus is moved here on navigation; the region itself is not interactive */
+}
+
+.app-footer {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Wide layout: the drawer becomes a permanent sidebar and the menu button disappears */
+@container layout (min-width: 60rem) {
+  .menu-button {
+    display: none;
+  }
+
+  .app-body {
+    display: grid;
+    grid-template-columns: var(--nav-width) 1fr;
+  }
+
+  .nav-drawer,
+  .nav-drawer[data-open='false'] {
+    display: block;
+    border-right: 1px solid var(--border);
+    border-bottom: none;
+  }
+}
+
+/* Home page */
+.page-intro {
+  max-width: 60ch;
+  color: var(--text-muted);
+}
+
+.track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track-card {
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.track-card h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.track-card p {
+  color: var(--text-muted);
+}
+
+.track-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

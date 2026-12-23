@@ -33,7 +33,7 @@ test.beforeEach(async ({ page }) => {
     throw new Error(`Uncaught page error: ${err.message}`);
   });
   await mockBackend(page);
-  await page.goto('/');
+  await page.goto('/feed');
 });
 
 test('feed renders api posts with stable cards; signed-out users get the hint', async ({ page }) => {

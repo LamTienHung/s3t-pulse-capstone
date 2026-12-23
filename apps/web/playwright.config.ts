@@ -16,7 +16,16 @@ export default defineConfig({
     trace: 'on-first-retry', // keep a trace only when a CI retry happens
   },
 
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    {
+      name: 'chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        // Optional: reuse an installed Chrome instead of downloading Playwright's Chromium
+        launchOptions: process.env.BROWSER_EXECUTABLE ? { executablePath: process.env.BROWSER_EXECUTABLE } : {},
+      },
+    },
+  ],
 
   webServer: {
     command: `npx vite --port ${PORT} --strictPort`,
@@ -24,11 +33,18 @@ export default defineConfig({
     reuseExistingServer: !isCI,
     timeout: 60_000,
     env: {
+      // Fake public Firebase web config: the E2E flows never sign in, so Firebase is never contacted
+      VITE_FIREBASE_API_KEY: 'e2e-fake-api-key',
+      VITE_FIREBASE_AUTH_DOMAIN: 's3t-pulse-e2e.firebaseapp.com',
+      VITE_FIREBASE_PROJECT_ID: 's3t-pulse-e2e',
+      VITE_FIREBASE_APP_ID: '1:000000000000:web:e2e',
       // The api is intercepted by page.route, so this URL is never really contacted
       VITE_API_URL: 'http://localhost:8080',
       // Real-time off in E2E: deterministic feed, no external socket
       VITE_PUSHER_KEY: '',
       VITE_PUSHER_CLUSTER: '',
+      // Sentry off in E2E: tests never send events
+      VITE_SENTRY_DSN: '',
     },
   },
 });
