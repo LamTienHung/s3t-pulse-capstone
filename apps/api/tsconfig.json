@@ -12,7 +12,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true,
 
-    "esModuleInterop": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
