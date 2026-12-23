@@ -1,0 +1,54 @@
+/* Design tokens (Lab 3): every color, radius and size in the app comes from here.
+   Both themes keep text ≥ 4.5:1 and UI borders / focus rings ≥ 3:1 against their background. */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1115;
+  --surface: #161b22;
+  --surface-2: #0d1117;
+  --surface-3: #21262d;
+  --border: #30363d;
+  --border-strong: #6e7681;
+  --text: #e8eaed;
+  --text-muted: #8b949e;
+  --accent: #1f6feb;
+  --accent-text: #ffffff;
+  --link: #58a6ff;
+  --focus: #79c0ff;
+  --success: #238636;
+  --success-border: #2ea043;
+  --danger: #f85149;
+  --danger-soft: #ff7b72;
+  --warning: #f78166;
+  --backdrop: rgb(0 0 0 / 0.65);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface-2: #ffffff;
+  --surface-3: #eaeef2;
+  --border: #d0d7de;
+  --border-strong: #6e7781;
+  --text: #1f2328;
+  --text-muted: #59636e;
+  --accent: #0969da;
+  --accent-text: #ffffff;
+  --link: #0969da;
+  --focus: #0969da;
+  --success: #1a7f37;
+  --success-border: #1a7f37;
+  --danger: #cf222e;
+  --danger-soft: #cf222e;
+  --warning: #bc4c00;
+  --backdrop: rgb(31 35 40 / 0.5);
+}
+
+:root {
+  --radius: 8px;
+  --radius-lg: 12px;
+  --touch: 44px; /* WCAG 2.2 target size used across the app */
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --nav-width: 14rem;
+}
