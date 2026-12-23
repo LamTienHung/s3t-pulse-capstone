@@ -1,0 +1,359 @@
+/* Base reset & theme */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #0f1115;
+  color: #e8eaed;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  min-height: 44px; /* WCAG 2.2 touch target */
+  padding: 0 16px;
+  border: 1px solid #3a3f4b;
+  border-radius: 8px;
+  background: #1f6feb;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button[type='button'] {
+  background: #21262d;
+}
+
+button[aria-pressed='true'] {
+  background: #238636;
+  border-color: #2ea043;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #79c0ff;
+  outline-offset: 2px;
+}
+
+/* Layout */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  border-bottom: 1px solid #30363d;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.app-header nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-main {
+  max-width: 680px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.hint {
+  color: #8b949e;
+  text-align: center;
+}
+
+.live-status {
+  margin: 16px 0 8px;
+  font-size: 0.875rem;
+  color: #8b949e;
+}
+
+/* Shared form field */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.field input,
+.field textarea {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #3a3f4b;
+  border-radius: 8px;
+  background: #0d1117;
+  color: inherit;
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.error {
+  margin: 0 0 12px;
+  color: #ff7b72;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Auth dialog */
+.auth-dialog {
+  width: min(400px, 90vw);
+  padding: 24px;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  background: #161b22;
+  color: inherit;
+}
+
+.auth-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.auth-dialog h2 {
+  margin-top: 0;
+}
+
+/* Post form */
+.post-form {
+  padding: 16px;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  background: #161b22;
+}
+
+.post-form h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+/* Feed */
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.post-card {
+  overflow: hidden;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  background: #161b22;
+}
+
+.post-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 16px;
+}
+
+.post-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.post-card time {
+  font-size: 0.8rem;
+  color: #8b949e;
+}
+
+.post-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #0d1117;
+}
+
+.post-card p {
+  margin: 12px 16px;
+}
+
+.post-actions {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 16px;
+}
+
+/* Status text that is announced but not shown */
+.sr-status:empty {
+  display: none;
+}
+
+
+/* Visually hidden but read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Incident stories carousel */
+.stories {
+  margin-bottom: 16px;
+}
+
+.stories__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.stories__head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.stories__nav {
+  display: flex;
+  gap: 8px;
+}
+
+.stories__list {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 4px 2px 8px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.stories__list li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.story-bubble {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 88px;
+  min-height: 44px;
+  padding: 6px 4px;
+  background: transparent;
+  border: none;
+}
+
+.story-bubble img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid #f78166;
+  object-fit: cover;
+}
+
+.story-bubble__name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+/* Story viewer dialog */
+.story-viewer {
+  width: min(560px, 92vw);
+  padding: 20px;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  background: #161b22;
+  color: inherit;
+}
+
+.story-viewer::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.story-viewer h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.story-viewer figure {
+  margin: 0;
+}
+
+.story-viewer img {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #0d1117;
+}
+
+.story-viewer time,
+.story-viewer__count {
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+/* Optimistic upload states */
+.post-card--pending img {
+  opacity: 0.6;
+}
+
+.post-card--failed {
+  border-color: #f85149;
+}
+
+.upload-status {
+  padding: 0 16px 16px;
+}
+
+.upload-status span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  color: #8b949e;
+}
+
+.upload-status progress {
+  width: 100%;
+  height: 10px;
+  accent-color: #1f6feb;
+}
+
+.upload-status .post-actions {
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stories__list {
+    scroll-behavior: auto;
+  }
+}
