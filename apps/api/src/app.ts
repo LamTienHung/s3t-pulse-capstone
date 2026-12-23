@@ -3,6 +3,7 @@ import cors from 'cors';
 import { env } from './config/env';
 import { mediaRouter } from './routes/media';
 import { postsRouter } from './routes/posts';
+import { streakRouter } from './routes/streak';
 import { errorHandler, notFound } from './middleware/error';
 
 // Express 5 app factory (kept separate from server.ts so it can be tested)
@@ -40,6 +41,7 @@ export function createApp(): Express {
 
   app.use('/api/v2/media', mediaRouter);
   app.use('/api/v2/posts', postsRouter);
+  app.use('/api/v2/streak', streakRouter);
 
   // Must be registered last
   app.use(notFound);
