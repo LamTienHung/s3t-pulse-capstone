@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useMatches } from 'react-router';
 import { useAuthActions, useAuthState } from '../context/AuthContext';
 import { useTheme, useThemeActions } from '../context/ThemeContext';
+import { ConsentDialog } from '../agent/ConsentDialog';
+import { useWebMcpTools } from '../agent/useWebMcpTools';
 import { DebugTools } from './DebugTools';
 import { NavDrawer } from './NavDrawer';
 
@@ -26,6 +28,7 @@ export function Shell() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mainRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
+  useWebMcpTools(); // WebMCP: expose the app's tools to the browser's AI agent
 
   // Document title comes from the deepest route that declares one
   const title = useMatches()
@@ -109,6 +112,8 @@ export function Shell() {
           <DebugTools />
         </main>
       </div>
+
+      <ConsentDialog />
 
       <footer className="app-footer">
         S3T Pulse · UIT S3T Lab 6 capstone. Clubs, fans and incidents shown here are fictional.

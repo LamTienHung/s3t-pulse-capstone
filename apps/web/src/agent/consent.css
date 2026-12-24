@@ -1,0 +1,41 @@
+/* WebMCP consent dialog (native <dialog>, modal) */
+.consent-dialog {
+  max-width: min(28rem, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.consent-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.consent-dialog h2 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+.consent-dialog__eyebrow {
+  margin: 0 0 4px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.consent-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.consent-dialog button.button-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
