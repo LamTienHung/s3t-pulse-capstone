@@ -3,6 +3,7 @@ import cors from 'cors';
 import { env } from './config/env';
 import { mediaRouter } from './routes/media';
 import { postsRouter } from './routes/posts';
+import { reelsRouter } from './routes/reels';
 import { streakRouter } from './routes/streak';
 import { errorHandler, notFound } from './middleware/error';
 
@@ -41,6 +42,7 @@ export function createApp(): Express {
 
   app.use('/api/v2/media', mediaRouter);
   app.use('/api/v2/posts', postsRouter);
+  app.use('/api/v2/reels', reelsRouter);
   app.use('/api/v2/streak', streakRouter);
 
   // Must be registered last

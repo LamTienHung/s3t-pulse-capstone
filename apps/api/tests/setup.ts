@@ -19,5 +19,7 @@ vi.mock('../src/lib/firebaseAdmin', () => ({
 vi.mock('../src/lib/realtime', () => ({
   POSTS_CHANNEL: 'posts',
   POST_INSERTED_EVENT: 'inserted',
+  REELS_CHANNEL: 'reels',
+  REEL_INSERTED_EVENT: 'inserted',
   broadcast: vi.fn(async () => true),
 }));
