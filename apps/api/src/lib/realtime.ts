@@ -1,7 +1,7 @@
 import Pusher from 'pusher';
 import { env } from '../config/env';
 
-// Channel + event names shared with the web client (useSocialFeed)
+// Channel + event names shared with the web client
 export const POSTS_CHANNEL = 'posts';
 export const POST_INSERTED_EVENT = 'inserted';
 
@@ -13,25 +13,14 @@ const pusher = new Pusher({
   useTLS: true,
 });
 
-// Payload sent to every subscribed browser (the delta, never the whole feed)
-export interface PostEvent {
-  _id: string;
-  authorUid: string;
-  username: string;
-  caption: string;
-  mediaUrl: string;
-  createdAt: string;
-  clientRequestId?: string;
-}
-
-// Best-effort broadcast: the post is already saved, so a Pusher outage
-// must not turn a successful create into an error for the author.
-export async function publishPost(post: PostEvent): Promise<boolean> {
+// Best-effort broadcast of one delta. The data is already saved in Mongo, so a Pusher
+// outage only delays live updates (clients still get it on their next load); it never throws.
+export async function broadcast(channel: string, event: string, payload: unknown): Promise<boolean> {
   try {
-    await pusher.trigger(POSTS_CHANNEL, POST_INSERTED_EVENT, post);
+    await pusher.trigger(channel, event, payload);
     return true;
   } catch (err) {
-    console.error('[realtime] Pusher trigger failed:', err instanceof Error ? err.message : err);
+    console.error(`[realtime] Pusher trigger ${channel}/${event} failed:`, err instanceof Error ? err.message : err);
     return false;
   }
 }

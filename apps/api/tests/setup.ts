@@ -15,9 +15,9 @@ vi.mock('../src/lib/firebaseAdmin', () => ({
   },
 }));
 
-// Pusher is replaced by a spy so tests can assert what would be broadcast
+// Pusher is replaced by a spy: routes must never broadcast themselves (the change stream does)
 vi.mock('../src/lib/realtime', () => ({
   POSTS_CHANNEL: 'posts',
   POST_INSERTED_EVENT: 'inserted',
-  publishPost: vi.fn(async () => true),
+  broadcast: vi.fn(async () => true),
 }));

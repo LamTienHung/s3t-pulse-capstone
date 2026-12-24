@@ -2,7 +2,7 @@ import request from 'supertest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp } from '../src/app';
 import { Post } from '../src/models/Post';
-import { publishPost } from '../src/lib/realtime';
+import { broadcast } from '../src/lib/realtime';
 import { VALID_TOKEN } from './setup';
 
 // The Mongoose model is replaced so the real routes run without a database
@@ -135,7 +135,7 @@ describe('POST /api/v2/posts', () => {
     expect(spoofed.status).toBe(400);
   });
 
-  it('new post → 201, identity from token, delta broadcast once', async () => {
+  it('new post → 201, identity from token; the route itself never broadcasts', async () => {
     mockFindOne(null);
     vi.mocked(Post.create).mockResolvedValue(storedPost({ clientRequestId: REQUEST_ID }) as never);
 
@@ -149,8 +149,7 @@ describe('POST /api/v2/posts', () => {
     expect(Post.create).toHaveBeenCalledWith(
       expect.objectContaining({ authorUid: 'test-uid', username: 'Tester', clientRequestId: REQUEST_ID }),
     );
-    expect(publishPost).toHaveBeenCalledTimes(1);
-    expect(publishPost).toHaveBeenCalledWith(res.body);
+    expect(broadcast).not.toHaveBeenCalled(); // the change stream publishes the insert
   });
 
   it('retry with the same clientRequestId → 200 existing post, no insert, no second event', async () => {
@@ -164,7 +163,7 @@ describe('POST /api/v2/posts', () => {
     expect(res.status).toBe(200);
     expect(res.body._id).toBe('665f1c2ab3c4d5e6f7a8b9c0');
     expect(Post.create).not.toHaveBeenCalled();
-    expect(publishPost).not.toHaveBeenCalled();
+    expect(broadcast).not.toHaveBeenCalled();
   });
 
   it('concurrent duplicate (E11000) → 200 with the winning post', async () => {
@@ -180,7 +179,7 @@ describe('POST /api/v2/posts', () => {
       .send({ caption: 'Round 14 handcam', mediaUrl: CDN, clientRequestId: REQUEST_ID });
 
     expect(res.status).toBe(200);
-    expect(publishPost).not.toHaveBeenCalled();
+    expect(broadcast).not.toHaveBeenCalled();
   });
 
   it('non-UUID clientRequestId → 400', async () => {
