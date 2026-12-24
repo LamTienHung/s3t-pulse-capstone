@@ -1,0 +1,58 @@
+tests/e2e> npm test
+
+> s3t-pulse-e2e@1.0.0 test
+> playwright test
+
+
+Running 46 tests using 16 workers
+
+  ok  1 [chromium] › dossiers.spec.ts:65:1 › list: every dossier shows a written status; signed-out users are asked to sign in (2.0s)
+  ok  2 [chromium] › dossiers.spec.ts:77:1 › filter: choosing a status asks the api for that status only (2.0s)
+  ok 16 [chromium] › reels.spec.ts:42:1 › reels load newest first, each one labelled by author and caption (1.9s)
+  ok  8 [chromium] › dossiers.spec.ts:124:1 › nav: the drawer links to the dossiers page (2.0s)
+  ok 12 [chromium] › feed.spec.ts:39:1 › feed renders api posts with stable cards; signed-out users get the hint (1.7s)
+  ok  6 [chromium] › dossiers.spec.ts:116:1 › detail: an unknown id shows a friendly "not found" with a way back (2.1s)
+  ok  3 [chromium] › dossiers.spec.ts:99:1 › petition: an open dossier shows its live counter; signed-out users are asked to sign in (2.1s)
+  ok  5 [chromium] › dossiers.spec.ts:108:1 › petition: a draft dossier cannot be signed yet (2.1s)
+  ok  7 [chromium] › dossiers.spec.ts:87:1 › detail: shows summary and the linked evidence; visitors get no edit form (2.1s)
+  ok  9 [chromium] › feed.spec.ts:69:1 › Verify is a toggle button: constant name, state via aria-pressed (2.1s)
+  ok 13 [chromium] › feed.spec.ts:46:1 › stories strip: one bubble per recent author, opens an accessible dialog (1.9s)
+  ok 15 [chromium] › reels.spec.ts:52:1 › keyboard: Tab reaches the first reel, ↓ / ↑ / End / Home move between reels (1.9s)
+  ok 14 [chromium] › feed.spec.ts:77:1 › api failure is announced instead of crashing (2.2s)
+  ok 11 [chromium] › feed.spec.ts:86:1 › page has no WCAG 2.2 A/AA violations (axe-core), story dialog included (3.2s)
+  ok 21 [chromium] › reels.spec.ts:105:1 › reflow at 320 px: no sideways scrolling (1.5s)
+  ok 27 [chromium] › shell.spec.ts:91:1 › unknown address shows a page-not-found view inside the shell (1.5s)
+  ok 25 [chromium] › shell.spec.ts:69:1 › wide layout: navigation is a sidebar, no menu button (1.6s)
+  ok 18 [chromium] › reels.spec.ts:70:1 › Play and Sound are toggles with constant names; video starts muted (1.7s)
+  ok 19 [chromium] › reels.spec.ts:87:1 › prefers-reduced-motion: no reel starts by itself (WCAG 2.2.2) (1.7s)
+  ok 22 [chromium] › shell.spec.ts:17:1 › landmarks, skip link and document title (1.7s)
+  ok 23 [chromium] › shell.spec.ts:33:1 › client-side navigation: aria-current, new title, focus moves to main (1.7s)
+  ok 24 [chromium] › shell.spec.ts:46:1 › narrow layout: the menu button opens and closes the drawer (Esc returns focus) (1.9s)
+  ok  4 [chromium] › dossiers.spec.ts:132:3 › axe: no WCAG 2.2 AA violations on dossier list and detail (light theme) (4.5s)
+  ok 10 [chromium] › dossiers.spec.ts:132:3 › axe: no WCAG 2.2 AA violations on dossier list and detail (dark theme) (4.4s)
+  ok 20 [chromium] › reels.spec.ts:96:3 › axe: no WCAG 2.2 AA violations on the reels page (light theme) (2.4s)
+  ok 17 [chromium] › reels.spec.ts:96:3 › axe: no WCAG 2.2 AA violations on the reels page (dark theme) (2.5s)
+  ok 26 [chromium] › shell.spec.ts:76:1 › theme toggle: constant name, state via aria-pressed, remembered after reload (2.6s)
+  ok 31 [chromium] › streak.spec.ts:25:1 › live round: 5 straight defeats, 2nd from bottom, 3 points from safety (1.3s)
+  ok 34 [chromium] › streak.spec.ts:77:1 › fan reactions open in a modal dialog: keyboard, arrow keys and Esc (1.6s)
+  ok 32 [chromium] › streak.spec.ts:39:1 › replay: stepping back re-computes the streak and announces each round (1.8s)
+  ok 30 [chromium] › shell.spec.ts:110:1 › error boundary: ?debug=sentry crash shows a recoverable alert, the rest of the page keeps working (2.1s)
+  ok 37 [chromium] › streak.spec.ts:108:1 › a failed load shows an alert, and "Try again" recovers (1.7s)
+  ok 33 [chromium] › streak.spec.ts:58:1 › auto-play: never starts by itself, advances one round per tick and can be paused (1.9s)
+  ok 38 [chromium] › streak.spec.ts:122:1 › live updates: a new result appears within a minute, without a reload (1.8s)
+  ok 40 [chromium] › webmcp.spec.ts:101:1 › the app registers its 5 tools with the browser agent (1.4s)
+  ok 41 [chromium] › webmcp.spec.ts:109:1 › read-only tool: get_dossier answers without asking the user (1.5s)
+  ok 42 [chromium] › webmcp.spec.ts:117:1 › open_page navigates the app; a bad page name is refused (1.5s)
+  ok 39 [chromium] › streak.spec.ts:144:1 › reflow: no sideways scrolling at 320 CSS px (WCAG 1.4.10), the table scrolls inside its own region (1.6s)
+  ok 43 [chromium] › webmcp.spec.ts:126:1 › sign_petition while signed out is refused without a dialog (1.3s)
+  ok 29 [chromium] › shell.spec.ts:98:3 › home page has no WCAG 2.2 A/AA violations (light theme, narrow and wide) (4.0s)
+  ok 28 [chromium] › shell.spec.ts:98:3 › home page has no WCAG 2.2 A/AA violations (dark theme, narrow and wide) (4.1s)
+  ok 44 [chromium] › webmcp.spec.ts:135:1 › sign_petition: the user is asked first; Deny writes nothing, Allow signs with their own token (1.5s)
+  ok 45 [chromium] › webmcp.spec.ts:166:3 › axe: the consent dialog has no WCAG 2.2 AA violations (light theme) (1.4s)
+  ok 46 [chromium] › webmcp.spec.ts:166:3 › axe: the consent dialog has no WCAG 2.2 AA violations (dark theme) (1.2s)
+  ok 35 [chromium] › streak.spec.ts:94:3 › axe: no WCAG 2.2 AA violations on the tracker or inside the dialog (dark theme) (3.0s)
+  ok 36 [chromium] › streak.spec.ts:94:3 › axe: no WCAG 2.2 AA violations on the tracker or inside the dialog (light theme) (3.0s)
+
+  46 passed (10.2s)
+
+exit code 0 · commit e8d99d6 · 2026-12-24T13:59:30.927Z

@@ -1,0 +1,25 @@
+.> node scripts/verify.mjs
+
+[CHECK 1] TypeScript strict + ESLint in 4 packages ............ [VERIFIED]
+    ok   apps/api: npm run typecheck (5.6 s)
+    ok   apps/web: npm run typecheck (6.2 s)
+    ok   packages/mcp-audit: npm run typecheck (5.0 s)
+    ok   tests/e2e: npm run typecheck (3.1 s)
+    ok   apps/api: npm run lint (5.8 s)
+    ok   apps/web: npm run lint (6.0 s)
+    ok   packages/mcp-audit: npm run lint (5.6 s)
+    ok   tests/e2e: npm run lint (5.5 s)
+[CHECK 2] Signed media, auth guard, Express 5 api tests ....... [VERIFIED]
+    ok   apps/api: npm run test (4.5 s)
+[CHECK 3] MCP server v2, transports, agent approval gate ...... [VERIFIED]
+    ok   packages/mcp-audit: npm run test (8.1 s)
+[CHECK 4] Web unit tests + Playwright flows + axe WCAG ........ [VERIFIED]
+    ok   apps/web: npm run test (3.4 s)
+    ok   tests/e2e: npm run test (12.8 s)
+[CHECK 5] Secret scan, forbidden patterns, Lighthouse a11y .... [VERIFIED]
+    ok   packages/mcp-audit: npm run guard (2.7 s)
+    ok   apps/web: npm run lighthouse (28.6 s)
+
+STATUS: ALL GATES PASSED
+
+exit code 0 · commit e8d99d6 · 2026-12-24T13:59:02.084Z

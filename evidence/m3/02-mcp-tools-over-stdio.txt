@@ -1,0 +1,41 @@
+packages/mcp-audit> npm run -s demo:tools
+
+[2026-12-24T14:00:38.421Z] [INFO] s3t-mcp-audit ready on stdio (root: <repo>)
+tools/list
+  scan_env_secrets     readOnlyHint=true
+  audit_wcag_route     readOnlyHint=true
+  propose_a11y_patch   readOnlyHint=false
+  read_source          readOnlyHint=true
+  list_source_files    readOnlyHint=true
+
+tools/call scan_env_secrets {"dir":"packages/mcp-audit/fixtures/project"}
+[2026-12-24T14:00:38.447Z] [INFO] scan_env_secrets: scanning "packages/mcp-audit/fixtures/project"
+  isError: true
+  - example-has-value: DATABASE_PASSWORD = demo…(26 chars) in .env.example
+  - hardcoded-secret: SESSION_TOKEN = demo…(37 chars)
+  - dead-heroku-url: https://mandan-fc-legacy-demo.herokuapp.com/api
+  - provider-token: JWT: eyJh…(79 chars)
+
+tools/call audit_wcag_route {"url":"http://127.0.0.1:62665/"}
+[2026-12-24T14:00:38.452Z] [INFO] audit_wcag_route: http://127.0.0.1:62665/
+  isError: true
+  - button-name at button[type="button"]
+  - color-contrast at p
+  - html-has-lang at html
+  - image-alt at img
+  - label at input
+  - link-name at a
+  - clickable-non-interactive at div.option
+
+tools/call scan_env_secrets {"dir":"apps"}
+[2026-12-24T14:00:39.332Z] [INFO] scan_env_secrets: scanning "apps"
+  isError: false
+  Clean: no secret leaks found in "apps".
+
+tools/call read_source {"file":"../Lab6/AGENTS.md"}
+[2026-12-24T14:00:39.393Z] [INFO] read_source: ../Lab6/AGENTS.md
+[2026-12-24T14:00:39.393Z] [ERROR] read_source failed {"message":"Path \"../Lab6/AGENTS.md\" is outside the project root"}
+  isError: true
+  Path "../Lab6/AGENTS.md" is outside the project root
+
+exit code 0 · commit e8d99d6 · 2026-12-24T14:00:39.465Z

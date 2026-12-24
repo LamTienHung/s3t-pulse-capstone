@@ -1,0 +1,28 @@
+packages/mcp-audit> npx vitest run tests/agentApproval.test.ts tests/httpTransport.test.ts --reporter=verbose
+
+RUN  v3.2.7 <repo>/packages/mcp-audit
+
+ ✓ tests/agentApproval.test.ts > QA agent governance > is bounded: stopWhen isStepCount(15) 3ms
+[2026-12-24T13:59:21.945Z] [WARN] propose_a11y_patch REJECTED .tmp-tests/agent/index.html: "find" must match exactly once in .tmp-tests/agent/index.html (matched 0 times)
+[2026-12-24T13:59:21.961Z] [INFO] propose_a11y_patch APPLIED .tmp-tests/agent/index.html (image-alt)
+[2026-12-24T13:59:21.970Z] [INFO] scan_env_secrets: scanning ".tmp-tests/agent"
+ ✓ tests/agentApproval.test.ts > QA agent governance > propose_a11y_patch pauses for approval and writes nothing before a human answers 15ms
+ ✓ tests/agentApproval.test.ts > QA agent governance > a rejected patch is never executed and is reported as denied 4ms
+ ✓ tests/agentApproval.test.ts > QA agent governance > an approved patch the tool refuses is reported as rejected, not applied 18ms
+ ✓ tests/agentApproval.test.ts > QA agent governance > an approved patch runs on the MCP server and returns a unified diff 17ms
+ ✓ tests/agentApproval.test.ts > QA agent governance > read-only tools are not gated 9ms
+[2026-12-24T13:59:22.513Z] [WARN] Rejected Origin "https://evil.example"
+[2026-12-24T13:59:22.518Z] [WARN] Rejected Origin "null"
+ ✓ tests/httpTransport.test.ts > Streamable HTTP transport security > listens on 127.0.0.1 only 1ms
+ ✓ tests/httpTransport.test.ts > Streamable HTTP transport security > rejects a foreign browser Origin with 403 15ms
+ ✓ tests/httpTransport.test.ts > Streamable HTTP transport security > rejects the opaque "null" Origin with 403 2ms
+ ✓ tests/httpTransport.test.ts > Streamable HTTP transport security > accepts Origin http://127.0.0.1 and clients without an Origin header 23ms
+ ✓ tests/httpTransport.test.ts > Streamable HTTP transport security > unknown paths answer 404 1ms
+ ✓ tests/httpTransport.test.ts > Streamable HTTP transport security > an MCP client lists the 3 contract tools (+ read_source, list_source_files) with correct annotations 22ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  20:59:21
+   Duration  1.55s (transform 101ms, setup 0ms, collect 955ms, tests 230ms, environment 0ms, prepare 117ms)
+
+exit code 0 · commit e8d99d6 · 2026-12-24T13:59:22.832Z
