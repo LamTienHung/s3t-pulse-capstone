@@ -1,6 +1,7 @@
 import express, { type Express } from 'express';
 import cors from 'cors';
 import { env } from './config/env';
+import { dossiersRouter } from './routes/dossiers';
 import { mediaRouter } from './routes/media';
 import { postsRouter } from './routes/posts';
 import { reelsRouter } from './routes/reels';
@@ -29,7 +30,7 @@ export function createApp(): Express {
         else callback(null, false);
       },
       allowedHeaders: ['Content-Type', 'Authorization'],
-      methods: ['GET', 'POST'],
+      methods: ['GET', 'POST', 'PATCH', 'DELETE'],
     }),
   );
 
@@ -40,6 +41,7 @@ export function createApp(): Express {
     res.json({ status: 'ok', time: new Date().toISOString() });
   });
 
+  app.use('/api/v2/dossiers', dossiersRouter);
   app.use('/api/v2/media', mediaRouter);
   app.use('/api/v2/posts', postsRouter);
   app.use('/api/v2/reels', reelsRouter);

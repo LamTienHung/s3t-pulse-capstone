@@ -6,6 +6,8 @@ export const POSTS_CHANNEL = 'posts';
 export const POST_INSERTED_EVENT = 'inserted';
 export const REELS_CHANNEL = 'reels';
 export const REEL_INSERTED_EVENT = 'inserted';
+export const DOSSIERS_CHANNEL = 'dossiers';
+export const DOSSIER_CHANGED_EVENT = 'changed';
 
 const pusher = new Pusher({
   appId: env.PUSHER_APP_ID,
