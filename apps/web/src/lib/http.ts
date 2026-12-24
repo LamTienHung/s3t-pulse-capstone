@@ -19,7 +19,7 @@ export class HttpError extends Error {
 }
 
 interface ApiOptions {
-  method?: 'GET' | 'POST';
+  method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
   token?: string; // Firebase ID token → Authorization: Bearer
   json?: unknown; // JSON body (media never goes through this helper)
   signal?: AbortSignal;
@@ -54,5 +54,6 @@ export async function apiFetch<T>(path: string, schema: z.ZodType<T>, options: A
   });
 
   if (!res.ok) throw new HttpError(await readError(res), res.status);
-  return schema.parse(await res.json());
+  // 204 No Content (e.g. DELETE): there is no body to parse
+  return schema.parse(res.status === 204 ? undefined : await res.json());
 }
