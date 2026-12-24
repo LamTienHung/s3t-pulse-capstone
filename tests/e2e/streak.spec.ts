@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type Route } from '@playwright/test';
 
 // The same season the api serves (apps/api/data/season-2026.json), mocked at the network level
-const SEASON = JSON.parse(readFileSync('tests/fixtures/season-2026.json', 'utf8')) as {
+const SEASON = JSON.parse(readFileSync(new URL('../../apps/api/data/season-2026.json', import.meta.url), 'utf8')) as {
   updatedAt: string;
   matches: Array<Record<string, unknown> & { id: string }>;
 };

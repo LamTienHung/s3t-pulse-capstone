@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitest/config';
 
-// Unit tests only; Playwright E2E specs live in tests/e2e and run with `npm run test:e2e`
+// Unit tests only; Playwright E2E specs live in <repo root>/tests/e2e
 export default defineConfig({
   test: {
     include: ['tests/unit/**/*.test.ts'],

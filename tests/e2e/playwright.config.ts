@@ -1,11 +1,11 @@
-﻿import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 
 const isCI = Boolean(process.env.CI);
 const PORT = 4174; // own port: never reuses an EX0 dev server on 5173 by mistake
 
 // E2E config: starts a dedicated Vite server; the api is mocked in each test with page.route
 export default defineConfig({
-  testDir: 'tests/e2e',
+  testDir: '.',
   fullyParallel: true,
   forbidOnly: isCI, // a stray test.only must fail the pipeline
   retries: isCI ? 1 : 0,
@@ -28,6 +28,7 @@ export default defineConfig({
   ],
 
   webServer: {
+    cwd: '../../apps/web', // the app under test; run `npm ci` there first
     command: `npx vite --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !isCI,
