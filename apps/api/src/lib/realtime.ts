@@ -8,6 +8,8 @@ export const REELS_CHANNEL = 'reels';
 export const REEL_INSERTED_EVENT = 'inserted';
 export const DOSSIERS_CHANNEL = 'dossiers';
 export const DOSSIER_CHANGED_EVENT = 'changed';
+export const PETITIONS_CHANNEL = 'petitions';
+export const PETITION_COUNTED_EVENT = 'counted';
 
 const pusher = new Pusher({
   appId: env.PUSHER_APP_ID,

@@ -23,5 +23,7 @@ vi.mock('../src/lib/realtime', () => ({
   REEL_INSERTED_EVENT: 'inserted',
   DOSSIERS_CHANNEL: 'dossiers',
   DOSSIER_CHANGED_EVENT: 'changed',
+  PETITIONS_CHANNEL: 'petitions',
+  PETITION_COUNTED_EVENT: 'counted',
   broadcast: vi.fn(async () => true),
 }));

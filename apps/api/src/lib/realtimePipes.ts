@@ -1,12 +1,16 @@
 import { Dossier } from '../models/Dossier';
+import { Petition } from '../models/Petition';
 import { Post } from '../models/Post';
 import { Reel } from '../models/Reel';
 import { toDossierEvent, type StoredDossier } from './dossierEvent';
+import { toPetitionEvent, type StoredPetition } from './petitionEvent';
 import { toPostEvent, type StoredPost } from './postEvent';
 import { toReelEvent, type StoredReel } from './reelEvent';
 import {
   DOSSIER_CHANGED_EVENT,
   DOSSIERS_CHANNEL,
+  PETITION_COUNTED_EVENT,
+  PETITIONS_CHANNEL,
   POST_INSERTED_EVENT,
   POSTS_CHANNEL,
   REEL_INSERTED_EVENT,
@@ -14,8 +18,7 @@ import {
 } from './realtime';
 import type { ChangeStreamLike, RealtimePipe } from './changeStreams';
 
-// Every collection that pushes live updates to the browsers. Petition counters
-// are added here in the next step of M2.
+// Every collection that pushes live updates to the browsers
 export const realtimePipes: RealtimePipe[] = [
   {
     name: 'posts',
@@ -42,5 +45,14 @@ export const realtimePipes: RealtimePipe[] = [
     channel: DOSSIERS_CHANNEL,
     event: DOSSIER_CHANGED_EVENT,
     toPayload: (doc) => toDossierEvent(doc as StoredDossier),
+  },
+  {
+    name: 'petitions',
+    // Every $inc is an update (the first signature is an upsert = insert): send the new total
+    watch: (pipeline, options) => Petition.watch(pipeline, options) as unknown as ChangeStreamLike,
+    operations: ['insert', 'update', 'replace'],
+    channel: PETITIONS_CHANNEL,
+    event: PETITION_COUNTED_EVENT,
+    toPayload: (doc) => toPetitionEvent(doc as StoredPetition),
   },
 ];
