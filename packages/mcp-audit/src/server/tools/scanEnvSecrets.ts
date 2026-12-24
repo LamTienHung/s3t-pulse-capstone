@@ -86,7 +86,8 @@ async function isGitignored(fileAbs: string, rootAbs: string): Promise<boolean> 
 function scanLine(lineText: string, file: string, line: number, envLike: boolean, example: boolean): Finding[] {
   const found: Finding[] = [];
 
-  const assignment = SECRET_ASSIGNMENT.exec(lineText);
+  // `type SecretReport = …` declares a type, it does not hold a value
+  const assignment = /^\s*(?:export\s+)?type\s/.test(lineText) ? null : SECRET_ASSIGNMENT.exec(lineText);
   const name = assignment?.[1];
   const value = assignment?.[2];
   if (name && PUBLIC_CLIENT_KEYS.has(name)) {
@@ -115,6 +116,8 @@ function scanLine(lineText: string, file: string, line: number, envLike: boolean
     if (example && lineText.includes('...')) continue;
     // A Firebase web key IS an "AIza…" Google key, and is public by design
     if (name && PUBLIC_CLIENT_KEYS.has(name)) continue;
+    // Server-side keys belong in .env (an un-ignored .env is its own finding); VITE_* values reach the browser
+    if (envLike && !example && !/^\s*VITE_/.test(lineText)) continue;
     const token = pattern.exec(lineText);
     if (token) found.push({ file, line, kind: 'provider-token', detail: `${label}: ${mask(token[0])}` });
   }

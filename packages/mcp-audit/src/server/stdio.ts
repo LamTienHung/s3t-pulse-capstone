@@ -5,7 +5,7 @@ import { createServer } from './createServer';
 
 // stdio transport: stdout carries ONLY JSON-RPC frames; every diagnostic goes to stderr via `log`.
 const handle = serveStdio(createServer);
-log.info(`mcp-dev-agent ready on stdio (root: ${PROJECT_ROOT})`);
+log.info(`s3t-mcp-audit ready on stdio (root: ${PROJECT_ROOT})`);
 
 process.on('uncaughtException', (err) => log.error('uncaughtException', { message: err.message }));
 process.on('unhandledRejection', (reason) => log.error('unhandledRejection', { reason: String(reason) }));

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Safety bounds for any scan triggered by an agent
-const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'coverage']);
+const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'dist-lighthouse', 'build', 'coverage']);
 export const MAX_FILES = 500;
 export const MAX_FILE_BYTES = 512 * 1024; // 512 KB per file
 

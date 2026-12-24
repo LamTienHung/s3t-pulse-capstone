@@ -87,6 +87,21 @@ describe('scan_env_secrets', () => {
     expect(report.findings.filter((f) => f.kind === 'env-not-gitignored')).toEqual([]);
   });
 
+  it('a private key in a gitignored server .env is where it belongs; in source or in a VITE_ variable it is a leak', async () => {
+    const pem = join('-----BEGIN ', 'PRIVATE KEY-----');
+    await write('pem/.gitignore', '.env\n');
+    await write('pem/.env', `FIREBASE_PRIVATE_KEY="${pem}\\nabc"\nVITE_BAD="${pem}\\nabc"\n`);
+    await write('pem/src/key.ts', `const k = '${pem}';\n`);
+    const report = await scanEnvSecrets(`${SANDBOX}/pem`);
+    const tokens = report.findings.filter((f) => f.kind === 'provider-token');
+    expect(tokens.map((f) => `${path.basename(f.file)}:${f.line}`).sort()).toEqual(['.env:2', 'key.ts:1']);
+  });
+
+  it('a TypeScript type whose name contains "Secret" is not a hard-coded secret', async () => {
+    await write('types/src/report.ts', 'export type SecretReport = z.infer<typeof SecretReportSchema>;\n');
+    expect((await scanEnvSecrets(`${SANDBOX}/types`)).findings).toEqual([]);
+  });
+
   it('process.env / import.meta.env references are not leaks', async () => {
     const report = await scanEnvSecrets(`${SANDBOX}/clean`);
     expect(report).toMatchObject({ clean: true, findingCount: 0 });
