@@ -1,0 +1,82 @@
+name: Deploy web to GitHub Pages
+
+# Runs only after the quality pipeline has finished green on main (or by hand from the Actions tab)
+on:
+  workflow_run:
+    workflows: [CI Quality Gates]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: read the code, publish Pages, and mint the OIDC token deploy-pages needs
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; never cancel a deployment that is already running
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: apps/web · production build
+    # Skipped until the api URL is configured (README, "Deploy"): the app cannot start without it.
+    # Only a green CI run caused by a push to main (never a pull request) may deploy.
+    if: >-
+      vars.VITE_API_URL != '' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Build exactly the commit that CI verified
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+
+      - name: Install (lockfile only)
+        run: npm ci
+
+      # Every VITE_* value ends up in the public bundle, so only public identifiers are listed here
+      - name: Build for https://<user>.github.io/<repo>/
+        run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_PUSHER_KEY: ${{ vars.VITE_PUSHER_KEY }}
+          VITE_PUSHER_CLUSTER: ${{ vars.VITE_PUSHER_CLUSTER }}
+          # If the secret is missing the site still builds, with Sentry off
+          VITE_SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          VITE_SENTRY_ENVIRONMENT: production
+          VITE_SENTRY_RELEASE: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/web/dist
+
+  deploy:
+    name: apps/web · deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

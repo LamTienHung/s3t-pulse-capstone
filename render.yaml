@@ -1,0 +1,42 @@
+# Render Blueprint for apps/api (dashboard → New → Blueprint → this repository).
+# `sync: false` = Render asks for the value once; no secret is ever stored in this file.
+services:
+  - type: web
+    name: s3t-pulse-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: apps/api
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/v2/health
+    autoDeployTrigger: checksPass # deploy only commits whose GitHub Actions checks are green
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.0
+      - key: MONGODB_DB
+        value: s3t-pulse
+      - key: CORS_ORIGINS
+        value: https://lamtienhung.github.io
+      - key: MONGODB_URI
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: PUSHER_APP_ID
+        sync: false
+      - key: PUSHER_KEY
+        sync: false
+      - key: PUSHER_SECRET
+        sync: false
+      - key: PUSHER_CLUSTER
+        sync: false
