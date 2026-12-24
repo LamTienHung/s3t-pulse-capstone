@@ -20,6 +20,9 @@ export function HomePage() {
             <p>
               <Link to="/reels">Watch the reels</Link>
             </p>
+            <p>
+              <Link to="/dossiers">Read the evidence dossiers</Link>
+            </p>
           </article>
         </li>
         <li>
