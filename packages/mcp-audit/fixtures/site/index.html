@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <!-- INTENTIONALLY BROKEN audit target for HW2. Planted WCAG 2.2 AA defects; do not copy. -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Man Dan FC – Matchday evidence</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; background: #ffffff; color: #1f2328; }
+      main { max-width: 640px; margin: 0 auto; padding: 24px; }
+      .card { border: 1px solid #d0d7de; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+      .card img { width: 100%; border-radius: 8px; }
+      .meta { color: #c4c9cf; font-size: 0.85rem; }
+      .option { display: inline-block; padding: 8px 12px; cursor: pointer; }
+      button { min-width: 44px; min-height: 44px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Matchday evidence</h1>
+
+      <form class="card">
+        <input type="text" name="caption" />
+        <button type="submit">Post</button>
+      </form>
+
+      <article class="card">
+        <h2>Round 14 handcam</h2>
+        <p class="meta">Posted 5 minutes ago</p>
+        <img src="evidence.svg" />
+        <div class="option" onclick="alert('liked')">Like</div>
+        <button type="button" onclick="alert('shared')">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 8h12" stroke="currentColor" /></svg>
+        </button>
+        <a href="#report"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" /></svg></a>
+      </article>
+    </main>
+  </body>
+</html>
