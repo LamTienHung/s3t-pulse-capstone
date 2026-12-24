@@ -9,6 +9,12 @@ export const postsRouter = Router();
 
 const ListQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(50).default(20),
+  // ?ids=a,b,c → only these posts (used by dossier pages to show their evidence)
+  ids: z
+    .string()
+    .transform((s) => s.split(',').filter(Boolean))
+    .pipe(z.array(z.string().regex(/^[0-9a-f]{24}$/, 'ids must be MongoDB ids')).max(20))
+    .optional(),
 });
 
 // MongoDB duplicate-key error (unique index hit by a concurrent retry)
@@ -16,10 +22,11 @@ function isDuplicateKeyError(err: unknown): boolean {
   return typeof err === 'object' && err !== null && 'code' in err && err.code === 11000;
 }
 
-// GET /api/v2/posts — public feed, newest first, served by the { createdAt: -1 } index
+// GET /api/v2/posts — public feed, newest first, served by the { createdAt: -1 } index (?ids= to pick posts)
 postsRouter.get('/', async (req: Request, res: Response) => {
-  const { limit } = ListQuerySchema.parse(req.query);
-  const posts = await Post.find().sort({ createdAt: -1 }).limit(limit).lean<StoredPost[]>();
+  const { limit, ids } = ListQuerySchema.parse(req.query);
+  const filter = ids ? { _id: { $in: ids } } : {};
+  const posts = await Post.find(filter).sort({ createdAt: -1 }).limit(limit).lean<StoredPost[]>();
   res.json(posts.map(toPostEvent));
 });
 

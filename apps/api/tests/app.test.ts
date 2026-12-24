@@ -97,6 +97,7 @@ describe('GET /api/v2/posts', () => {
     const { sort, limit } = mockFind([storedPost()]);
     const res = await request(app).get('/api/v2/posts');
     expect(res.status).toBe(200);
+    expect(Post.find).toHaveBeenCalledWith({});
     expect(sort).toHaveBeenCalledWith({ createdAt: -1 });
     expect(limit).toHaveBeenCalledWith(20);
     expect(res.body[0]).toEqual({
@@ -107,6 +108,16 @@ describe('GET /api/v2/posts', () => {
       mediaUrl: CDN,
       createdAt: '2026-12-16T08:00:00.000Z',
     });
+  });
+
+  it('?ids= returns only those posts; malformed ids → 400', async () => {
+    mockFind([storedPost()]);
+    const res = await request(app).get('/api/v2/posts?ids=665f1c2ab3c4d5e6f7a8b9c0,665f1c2ab3c4d5e6f7a8b9c1');
+    expect(res.status).toBe(200);
+    expect(Post.find).toHaveBeenCalledWith({ _id: { $in: ['665f1c2ab3c4d5e6f7a8b9c0', '665f1c2ab3c4d5e6f7a8b9c1'] } });
+
+    const bad = await request(app).get('/api/v2/posts?ids=not-an-id');
+    expect(bad.status).toBe(400);
   });
 
   it('limit above 50 → 400', async () => {
