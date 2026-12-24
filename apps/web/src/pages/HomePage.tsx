@@ -13,8 +13,13 @@ export function HomePage() {
         <li>
           <article className="track-card">
             <h2>Track A · #JusticeForHimassTanVuu</h2>
-            <p>Community evidence posts with signed direct uploads, stories and live updates.</p>
-            <Link to="/feed">Open the evidence feed</Link>
+            <p>Community evidence posts and handcam reels with signed direct uploads, stories and live updates.</p>
+            <p>
+              <Link to="/feed">Open the evidence feed</Link>
+            </p>
+            <p>
+              <Link to="/reels">Watch the reels</Link>
+            </p>
           </article>
         </li>
         <li>

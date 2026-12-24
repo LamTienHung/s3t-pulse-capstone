@@ -1,4 +1,4 @@
-// Primary navigation, in reading order. Later milestones add Reels and Dossiers here.
+// Primary navigation, in reading order. Dossiers are added later in M2.
 export interface NavItem {
   to: string;
   label: string;
@@ -8,5 +8,6 @@ export interface NavItem {
 export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/', label: 'Home', end: true },
   { to: '/feed', label: 'Evidence feed' },
+  { to: '/reels', label: 'Reels' },
   { to: '/streak', label: 'Man Dan FC tracker' },
 ];
