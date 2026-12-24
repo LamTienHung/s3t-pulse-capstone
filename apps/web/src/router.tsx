@@ -4,6 +4,8 @@ import { Shell, type RouteHandle } from './app/Shell';
 import { RouteError } from './app/RouteError';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { DossierPage } from './features/dossier/DossierPage';
+import { DossiersPage } from './features/dossier/DossiersPage';
 import { FeedPage } from './features/feed/FeedPage';
 import { ReelsPage } from './features/reels/ReelsPage';
 import { StreakPage } from './features/streak/StreakPage';
@@ -27,6 +29,8 @@ export function createAppRouter() {
           { index: true, element: <HomePage />, handle: handle('Home') },
           { path: 'feed', element: <FeedPage />, handle: handle('Evidence feed') },
           { path: 'reels', element: <ReelsPage />, handle: handle('Reels') },
+          { path: 'dossiers', element: <DossiersPage />, handle: handle('Evidence dossiers') },
+          { path: 'dossier/:id', element: <DossierPage />, handle: handle('Dossier') },
           { path: 'streak', element: <StreakPage />, handle: handle('Man Dan FC tracker') },
           { path: '*', element: <NotFoundPage />, handle: handle('Page not found') },
         ],
