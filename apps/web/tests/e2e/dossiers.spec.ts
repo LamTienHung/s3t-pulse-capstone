@@ -47,6 +47,10 @@ async function mockApi(page: Page) {
       ? route.fulfill({ json: found, headers: CORS })
       : route.fulfill({ status: 404, json: { error: 'Dossier not found' }, headers: CORS });
   });
+  await page.route(`${API}/petitions/**`, (route) => {
+    const dossierId = new URL(route.request().url()).pathname.split('/')[4] ?? '';
+    return route.fulfill({ json: { dossierId, signatureCount: dossierId === OPEN._id ? 41 : 0 }, headers: CORS });
+  });
   await page.route(`${API}/posts**`, (route) => route.fulfill({ json: [POST], headers: CORS }));
   await page.route('https://res.cloudinary.com/demo/**', (route) => route.fulfill({ body: PIXEL, contentType: 'image/png' }));
   return listCalls;
@@ -90,6 +94,23 @@ test('detail: shows summary and the linked evidence; visitors get no edit form',
   await expect(page.getByRole('img', { name: 'Gate 3 at 19:40' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Save changes' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Delete draft' })).toHaveCount(0);
+});
+
+test('petition: an open dossier shows its live counter; signed-out users are asked to sign in', async ({ page }) => {
+  await mockApi(page);
+  await page.goto(`/dossier/${OPEN._id}`);
+  const petition = page.getByRole('region', { name: 'Petition' });
+  await expect(petition.getByRole('status')).toHaveText('41 signatures');
+  await expect(petition.getByText('Sign in to add your signature.')).toBeVisible();
+  await expect(petition.getByRole('button', { name: 'Sign this petition' })).toHaveCount(0);
+});
+
+test('petition: a draft dossier cannot be signed yet', async ({ page }) => {
+  await mockApi(page);
+  await page.goto(`/dossier/${DRAFT._id}`);
+  const petition = page.getByRole('region', { name: 'Petition' });
+  await expect(petition.getByRole('status')).toHaveText('0 signatures');
+  await expect(petition.getByText('Signatures open once the owner publishes this dossier.')).toBeVisible();
 });
 
 test('detail: an unknown id shows a friendly "not found" with a way back', async ({ page }) => {

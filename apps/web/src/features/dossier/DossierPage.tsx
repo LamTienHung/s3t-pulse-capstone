@@ -7,6 +7,7 @@ import type { Post } from '../../schemas/post';
 import { DossierSchema, type Dossier } from '../../schemas/dossier';
 import { deleteDossier, getDossier, postsByIds } from './dossierApi';
 import { DossierForm } from './DossierForm';
+import { PetitionPanel } from './PetitionPanel';
 import { StatusBadge } from './StatusBadge';
 import './dossier.css';
 
@@ -106,6 +107,8 @@ export function DossierPage() {
         <time dateTime={d.updatedAt}>{new Date(d.updatedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</time>
       </p>
       <p className="dossier-summary">{d.summary}</p>
+
+      <PetitionPanel dossierId={d._id} status={d.status} />
 
       <section aria-labelledby="evidence-heading">
         <h2 id="evidence-heading">Evidence ({d.evidencePostIds.length})</h2>

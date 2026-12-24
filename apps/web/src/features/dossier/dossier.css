@@ -174,3 +174,27 @@ button[type='button'].button-danger {
   border-color: var(--loss);
   color: #ffffff;
 }
+
+.petition {
+  margin: 0 0 24px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.petition h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.petition__count {
+  margin: 0 0 12px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.petition__signed {
+  font-weight: 700;
+}
