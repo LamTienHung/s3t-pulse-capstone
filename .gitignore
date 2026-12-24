@@ -19,3 +19,4 @@ test-results/
 .tmp-tests/
 .playwright-mcp/
 .lighthouseci/
+dist-lighthouse/

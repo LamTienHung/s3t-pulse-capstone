@@ -6,11 +6,14 @@ import { defineConfig, type Plugin } from 'vite';
 // GitHub Pages only knows real files. A deep link such as /dossier/42 would be a 404,
 // so the built index.html is also published as 404.html and React Router takes over from there.
 function spaFallback(): Plugin {
+  let outDir = '';
   return {
     name: 'spa-fallback-404',
     apply: 'build',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir); // honours --outDir (Lighthouse build)
+    },
     closeBundle() {
-      const outDir = resolve(import.meta.dirname, 'dist');
       copyFileSync(resolve(outDir, 'index.html'), resolve(outDir, '404.html'));
     },
   };
