@@ -12,7 +12,9 @@
     "inspect": "npx @modelcontextprotocol/inspector tsx src/server/stdio.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "guard": "tsx src/guard/main.ts",
+    "demo:tools": "tsx src/agent/toolsDemo.ts"
   },
   "engines": {
     "node": ">=24"
