@@ -1,13 +1,14 @@
-import { CloudinaryUploadSchema, type SignResponse } from '../schemas/post';
+import { CloudinaryUploadSchema, type CloudinaryUpload, type SignResponse } from '../schemas/post';
 
 // Step 2 of the direct-upload flow: browser → Cloudinary, the api never sees the bytes.
 // XMLHttpRequest is used instead of fetch because only XHR reports upload progress.
+// Works for images (posts) and videos (reels): the signed uploadUrl decides which.
 export function uploadToCloudinary(
   file: File,
   sign: SignResponse,
   onProgress: (percent: number) => void,
   signal?: AbortSignal,
-): Promise<string> {
+): Promise<CloudinaryUpload> {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) {
       reject(new DOMException('Upload aborted', 'AbortError'));
@@ -28,17 +29,17 @@ export function uploadToCloudinary(
 
     xhr.onload = () => {
       if (xhr.status < 200 || xhr.status >= 300) {
-        reject(new Error(`Image upload failed (HTTP ${xhr.status})`));
+        reject(new Error(`Upload failed (HTTP ${xhr.status})`));
         return;
       }
       try {
         // Runtime parse boundary on the third-party response
-        resolve(CloudinaryUploadSchema.parse(JSON.parse(xhr.responseText)).secure_url);
+        resolve(CloudinaryUploadSchema.parse(JSON.parse(xhr.responseText)));
       } catch {
-        reject(new Error('Unexpected response from the image host'));
+        reject(new Error('Unexpected response from the media host'));
       }
     };
-    xhr.onerror = () => reject(new Error('Network error during image upload'));
+    xhr.onerror = () => reject(new Error('Network error during upload'));
     xhr.onabort = () => reject(new DOMException('Upload aborted', 'AbortError'));
 
     signal?.addEventListener('abort', () => xhr.abort(), { once: true });

@@ -37,12 +37,13 @@ export function useEvidenceUpload(user: User | null, dispatch: Dispatch<FeedActi
             json: { mimeType: job.file.type, size: job.file.size },
             signal,
           });
-          job.mediaUrl = await uploadToCloudinary(
+          const uploaded = await uploadToCloudinary(
             job.file,
             sign,
             (progress) => dispatch({ type: 'progressed', clientRequestId, progress }),
             signal,
           );
+          job.mediaUrl = uploaded.secure_url;
         }
 
         const post = await apiFetch('/api/v2/posts', PostSchema, {

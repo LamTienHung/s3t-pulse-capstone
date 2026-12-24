@@ -29,12 +29,14 @@ export const SignResponseSchema = z.object({
 });
 export type SignResponse = z.infer<typeof SignResponseSchema>;
 
-// Cloudinary upload response: only the CDN URL is needed
+// Cloudinary upload response: the CDN URL (posts) and the public_id (reels are committed by id)
 export const CloudinaryUploadSchema = z.object({
   secure_url: z.url(),
+  public_id: z.string().min(1),
 });
+export type CloudinaryUpload = z.infer<typeof CloudinaryUploadSchema>;
 
-// Client-side upload policy (mirrors HW1/api/src/schemas/media.ts)
+// Client-side upload policy (mirrors apps/api/src/schemas/media.ts)
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 export const ALLOWED_IMAGE_TYPES: readonly string[] = ['image/jpeg', 'image/png', 'image/webp'];
 
